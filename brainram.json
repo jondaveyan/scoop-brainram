@@ -1,0 +1,25 @@
+{
+  "version": "0.1.1",
+  "description": "Fullscreen overlay for instant snippet recall via global hotkey",
+  "homepage": "https://brainram.app",
+  "license": "MIT",
+  "url": "https://pub-05c547173ea34b49a1da4cdc3fcc8678.r2.dev/latest/BrainRAM-Setup.exe#/setup.exe",
+  "hash": "4299031f4def98beb44493e912a6662e1d9087a62d00acca229b9576c6127cff",
+  "installer": {
+    "script": [
+      "Start-Process \"$dir\\setup.exe\" -ArgumentList '/S' -Wait"
+    ]
+  },
+  "uninstaller": {
+    "script": [
+      "$uninstPath = Join-Path $env:LOCALAPPDATA 'BrainRAM\\uninstall.exe'",
+      "if (Test-Path $uninstPath) { Start-Process $uninstPath -ArgumentList '/S' -Wait }"
+    ]
+  },
+  "shortcuts": [
+    [
+      "$env:LOCALAPPDATA\\BrainRAM\\BrainRAM.exe",
+      "BrainRAM"
+    ]
+  ]
+}
